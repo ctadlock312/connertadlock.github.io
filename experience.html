@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Experience — Conner Tadlock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    /* ── FIXED BACKGROUND LOGO ── */
+    .bg-logo {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .bg-logo-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .bg-logo-layer.active { opacity: 1; }
+
+    /* Each employer gets a giant, barely-visible wordmark */
+    .bg-logo-layer span {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(100px, 22vw, 260px);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+      opacity: 0.04;
+      color: var(--text);
+      user-select: none;
+    }
+    .bg-logo-layer.aws span    { color: #FF9900; opacity: 0.07; }
+    .bg-logo-layer.spacex span { color: #FFFFFF; opacity: 0.05; letter-spacing: 0.06em; font-family: 'DM Mono', monospace; font-size: clamp(60px, 12vw, 140px); }
+    .bg-logo-layer.mcdean span { color: #4A90D9; opacity: 0.06; }
+
+    /* ── PAGE CONTENT ── */
+    .page-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-header {
+      padding: 80px 5vw 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── EXPERIENCE SECTIONS ── */
+    .exp-block {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 5vw;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-inner {
+      max-width: 860px;
+      width: 100%;
+    }
+
+    .exp-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+      display: block;
+    }
+    .exp-company {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(48px, 9vw, 100px);
+      letter-spacing: -0.025em;
+      line-height: 0.92;
+      margin-bottom: 32px;
+    }
+    .exp-company.aws-color    { color: #FF9900; }
+    .exp-company.spacex-color { color: var(--text); }
+    .exp-company.mcdean-color { color: #5BA3E0; }
+
+    .exp-role {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 36px;
+    }
+    .exp-divider {
+      width: 48px; height: 1px;
+      background: var(--border-hover);
+      margin-bottom: 36px;
+    }
+    .exp-desc {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.85;
+      max-width: 640px;
+      opacity: 0.85;
+    }
+    .exp-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .exp-block { padding: 80px 5vw; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">C. Tadlock</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="experience.html" class="active">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="extracurriculars.html">Activities</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- FIXED BACKGROUND LOGO LAYERS -->
+<div class="bg-logo" aria-hidden="true">
+  <div class="bg-logo-layer aws active" data-employer="aws">
+    <span>AWS</span>
+  </div>
+  <div class="bg-logo-layer spacex" data-employer="spacex">
+    <span>SPACEX</span>
+  </div>
+  <div class="bg-logo-layer mcdean" data-employer="mcdean">
+    <span>M.C. Dean</span>
+  </div>
+</div>
+
+<main class="page page-content">
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <span class="eyebrow">01 / Work Experience</span>
+    <h1 class="display-title">Where I've<br /><em>Worked</em></h1>
+  </header>
+
+  <!-- AWS -->
+  <section class="exp-block" data-employer="aws">
+    <div class="exp-inner reveal">
+      <span class="exp-number">01 — 2025 · Summer</span>
+      <h2 class="exp-company aws-color">Amazon<br />Web Services</h2>
+      <p class="exp-role">Data Center Infrastructure Engineer Intern</p>
+      <div class="exp-divider"></div>
+      <p class="exp-desc">
+        Data center infrastructure engineer working on smart cooling to reduce
+        water use by 43,000 gallons per data center per year. Revised internal
+        documentation affecting fleet-wide cooling operations. Developed internal
+        tools to reduce operational overhead across the infrastructure team.
+      </p>
+      <div class="exp-tags">
+        <span class="tag">Data Centers</span>
+        <span class="tag">Smart Cooling</span>
+        <span class="tag">Infrastructure</span>
+        <span class="tag">Water Efficiency</span>
+        <span class="tag">Documentation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACEX -->
+  <section class="exp-block" data-employer="spacex">
+    <div class="exp-inner reveal">
+      <span class="exp-number">02 — 2024 · Summer</span>
+      <h2 class="exp-company spacex-color">SpaceX</h2>
+      <p class="exp-role">Facilities Engineer Intern</p>
+      <div class="exp-divider"></div>
+      <p class="exp-desc">
+        Facilities engineer intern tasked with protecting a 1.3 million+ square
+        foot building. Installed a reliable fire alarm system preventing $9 million
+        in losses from false alarms. Gained experience in data center fire
+        suppression systems and large-scale facilities engineering.
+      </p>
+      <div class="exp-tags">
+        <span class="tag">Facilities Engineering</span>
+        <span class="tag">Fire Suppression</span>
+        <span class="tag">Life Safety</span>
+        <span class="tag">Large-Scale Systems</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- M.C. DEAN -->
+  <section class="exp-block" data-employer="mcdean">
+    <div class="exp-inner reveal">
+      <span class="exp-number">03 — 2023 · Summer</span>
+      <h2 class="exp-company mcdean-color">M.C. Dean</h2>
+      <p class="exp-role">Life Safety Engineer Intern</p>
+      <div class="exp-divider"></div>
+      <p class="exp-desc">
+        Life safety intern tasked with revising internal fire alarm documentation
+        and engineering drawings. Developed an internal tool capable of reducing
+        drafting time by 80%. Developed data center designs for Google, Microsoft,
+        and DARPA — validated with engineering calculations.
+      </p>
+      <div class="exp-tags">
+        <span class="tag">Life Safety</span>
+        <span class="tag">Fire Alarm Systems</span>
+        <span class="tag">CAD / Drafting</span>
+        <span class="tag">Google</span>
+        <span class="tag">Microsoft</span>
+        <span class="tag">DARPA</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2025 Conner Tadlock</span>
+  <span><a href="projects.html" style="color:var(--muted);text-decoration:none;">Next: Projects →</a></span>
+</footer>
+
+<script>
+  /* ── Scroll-triggered background logo swap ── */
+  const sections = document.querySelectorAll('[data-employer]');
+  const layers   = document.querySelectorAll('.bg-logo-layer');
+
+  function getActive() {
+    let active = sections[0].dataset.employer;
+    const mid = window.innerHeight / 2;
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= mid) active = sec.dataset.employer;
+    });
+    return active;
+  }
+
+  function updateBg() {
+    const active = getActive();
+    layers.forEach(layer => {
+      layer.classList.toggle('active', layer.dataset.employer === active);
+    });
+  }
+
+  window.addEventListener('scroll', updateBg, { passive: true });
+  updateBg();
+
+  /* ── Reveal on scroll ── */
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

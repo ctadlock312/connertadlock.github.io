@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Gallery — Conner Tadlock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    /* ── HERO ── */
+    .gallery-header {
+      padding: 80px 5vw 72px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+    }
+    .gallery-intro {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.85;
+      max-width: 420px;
+    }
+
+    /* ── MASONRY GRID ── */
+    .gallery-grid {
+      padding: 4px;
+      columns: 3;
+      column-gap: 4px;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item img,
+    .gallery-item video {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img,
+    .gallery-item:hover video { transform: scale(1.03); }
+
+    /* Placeholder tiles (replace with real images) */
+    .gallery-placeholder {
+      width: 100%;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    /* Varying heights create masonry rhythm */
+    .gallery-item:nth-child(3n+1) .gallery-placeholder { height: 280px; }
+    .gallery-item:nth-child(3n+2) .gallery-placeholder { height: 380px; }
+    .gallery-item:nth-child(3n+3) .gallery-placeholder { height: 220px; }
+    .gallery-item:nth-child(5)    .gallery-placeholder { height: 320px; }
+    .gallery-item:nth-child(7)    .gallery-placeholder { height: 260px; }
+
+    /* Hover overlay with number */
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,10,0.5);
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+    .gallery-item-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--text);
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(10,10,10,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox img,
+    .lightbox video {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      display: block;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 24px; right: 28px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-transform: uppercase;
+    }
+    .lightbox-close:hover { color: var(--text); }
+
+    @media (max-width: 800px) {
+      .gallery-grid { columns: 2; }
+      .gallery-header { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 500px) {
+      .gallery-grid { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">C. Tadlock</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="extracurriculars.html">Activities</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="page">
+
+  <!-- HEADER -->
+  <header class="gallery-header">
+    <div>
+      <span class="eyebrow reveal">03 / Design Gallery</span>
+      <h1 class="display-title reveal">Design<br /><em>Work</em></h1>
+    </div>
+    <p class="gallery-intro reveal">
+      A collection of design and engineering work spanning physical products,
+      technical drawings, fabricated objects, and visual explorations — each
+      a window into a different mode of making.
+    </p>
+  </header>
+
+  <!--
+    ════════════════════════════════════════════════════════
+    HOW TO ADD YOUR IMAGES / VIDEOS:
+
+    Replace each <div class="gallery-placeholder">Add image</div>
+    with either:
+      <img src="your-photo.jpg" alt="Brief description" />
+    or:
+      <video src="your-video.mp4" autoplay muted loop playsinline></video>
+
+    To add more items, copy any <div class="gallery-item"> block.
+    ════════════════════════════════════════════════════════
+  -->
+  <section class="gallery-grid" id="gallery">
+
+    <div class="gallery-item reveal" data-index="1">
+      <div class="gallery-placeholder">Add image</div>
+      <div class="gallery-item-overlay"><span class="gallery-item-num">01</span></div>
+    </div>
+
+    <div class="gallery-item reveal" data-index="2">
+      <div class="gallery-placeholder">Add image</div>
+      <div class="gallery-item-overlay"><span class="gallery-item-num">02</span></div>
+    </div>
+
+    <div class="gallery-item reveal" data-index="3">
+      <div class="gallery-placeholder">Add image</div>
+      <div class="gallery-item-overlay"><span class="gallery-item-num">03</span></div>
+    </div>
+
+    <div class="gallery-item reveal" data-index="4">
+      <div class="gallery-placeholder">Add image</div>
+      <div class="gallery-item-overlay"><span class="gallery-item-num">04</span></div>
+    </div>
+
+    <div class="gallery-item reveal" data-index="5">
+      <div class="gallery-placeholder">Add image</div>
+      <div class="gallery-item-overlay"><span class="gallery-item-num">05</span></div>
+    </div>
+
+    <div class="gallery-item reveal" data-index="6">
+      <div class="gallery-placeholder">Add image</div>
+      <div class="gallery-item-overlay"><span class="gallery-item-num">06</span></div>
+    </div>
+
+    <div class="gallery-item reveal" data-index="7">
+      <div class="gallery-placeholder">Add image</div>
+      <div class="gallery-item-overlay"><span class="gallery-item-num">07</span></div>
+    </div>
+
+    <div class="gallery-item reveal" data-index="8">
+      <div class="gallery-placeholder">Add image</div>
+      <div class="gallery-item-overlay"><span class="gallery-item-num">08</span></div>
+    </div>
+
+    <div class="gallery-item reveal" data-index="9">
+      <div class="gallery-placeholder">Add image</div>
+      <div class="gallery-item-overlay"><span class="gallery-item-num">09</span></div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lightbox-close" id="lightbox-close">✕ Close</button>
+  <img id="lightbox-img" src="" alt="" style="display:none" />
+  <video id="lightbox-video" src="" autoplay muted loop playsinline style="display:none"></video>
+</div>
+
+<footer>
+  <span>© 2025 Conner Tadlock</span>
+  <span><a href="extracurriculars.html" style="color:var(--muted);text-decoration:none;">Next: Activities →</a></span>
+</footer>
+
+<script>
+  /* ── Lightbox ── */
+  const lightbox = document.getElementById('lightbox');
+  const lbImg    = document.getElementById('lightbox-img');
+  const lbVid    = document.getElementById('lightbox-video');
+
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const img = item.querySelector('img');
+      const vid = item.querySelector('video');
+      if (img) {
+        lbImg.src = img.src; lbImg.style.display = 'block';
+        lbVid.style.display = 'none';
+      } else if (vid) {
+        lbVid.src = vid.src; lbVid.style.display = 'block';
+        lbImg.style.display = 'none';
+      } else { return; }
+      lightbox.classList.add('open');
+    });
+  });
+
+  document.getElementById('lightbox-close').addEventListener('click', () => {
+    lightbox.classList.remove('open');
+    lbImg.src = ''; lbVid.src = '';
+  });
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove('open');
+      lbImg.src = ''; lbVid.src = '';
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { lightbox.classList.remove('open'); lbImg.src = ''; lbVid.src = ''; }
+  });
+
+  /* ── Reveal ── */
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.06 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Conner Tadlock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    /* ── FULL-HEIGHT CONTACT LAYOUT ── */
+    .contact-wrap {
+      min-height: calc(100vh - 58px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-hero {
+      flex: 1;
+      padding: 80px 5vw 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-tagline {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.8;
+      margin-top: 32px;
+    }
+
+    /* ── CONTACT LINKS GRID ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+    }
+    .contact-cell {
+      padding: 48px 5vw;
+      border-right: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background 0.2s;
+      position: relative;
+    }
+    .contact-cell:last-child { border-right: none; }
+    .contact-cell:hover { background: var(--surface); }
+
+    .contact-cell-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-cell-value {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+    .contact-cell-arrow {
+      margin-top: auto;
+      font-family: 'DM Mono', monospace;
+      font-size: 18px;
+      color: var(--muted);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .contact-cell:hover .contact-cell-arrow {
+      color: var(--text);
+      transform: translate(4px, -4px);
+    }
+
+    /* ── INFO STRIP ── */
+    .info-strip {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr 1px 1fr;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .info-divider { background: var(--border); }
+    .info-cell {
+      padding: 36px 5vw;
+    }
+    .info-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .info-value {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── AVAILABILITY TAG ── */
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 32px;
+    }
+    .avail-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4ADE80;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .avail-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media (max-width: 800px) {
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+      .contact-cell { border-bottom: 1px solid var(--border); }
+      .contact-cell:nth-child(2) { border-right: none; }
+    }
+    @media (max-width: 560px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-cell { border-right: none; }
+      .info-strip { grid-template-columns: 1fr; }
+      .info-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">C. Tadlock</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="extracurriculars.html">Activities</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="page">
+  <div class="contact-wrap">
+
+    <!-- HERO -->
+    <section class="contact-hero">
+      <div class="availability reveal">
+        <span class="avail-dot"></span>
+        <span class="avail-text">Open to opportunities</span>
+      </div>
+      <span class="eyebrow reveal">05 / Contact</span>
+      <h1 class="display-title reveal">Let's <em>Connect</em></h1>
+      <p class="contact-tagline reveal">
+        Whether you're interested in collaboration, recruiting, or just want to
+        talk engineering and design — I'd love to hear from you.
+      </p>
+    </section>
+
+    <!-- CONTACT LINKS -->
+    <!--
+      ══════════════════════════════════════════════════════
+      Update the href="" values below with your real links:
+        - href="mailto:your@email.com"
+        - href="https://linkedin.com/in/yourhandle"
+        - href="https://github.com/yourhandle"
+        - href="your-resume.pdf"  (place the PDF in the same folder)
+      ══════════════════════════════════════════════════════
+    -->
+    <div class="contact-grid">
+
+      <a class="contact-cell reveal" href="mailto:your@email.com">
+        <span class="contact-cell-label">Email</span>
+        <span class="contact-cell-value">your@email.com</span>
+        <span class="contact-cell-arrow">↗</span>
+      </a>
+
+      <a class="contact-cell reveal" href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">
+        <span class="contact-cell-label">LinkedIn</span>
+        <span class="contact-cell-value">linkedin.com/in/<br />yourhandle</span>
+        <span class="contact-cell-arrow">↗</span>
+      </a>
+
+      <a class="contact-cell reveal" href="https://github.com/yourhandle" target="_blank" rel="noopener">
+        <span class="contact-cell-label">GitHub</span>
+        <span class="contact-cell-value">github.com/<br />yourhandle</span>
+        <span class="contact-cell-arrow">↗</span>
+      </a>
+
+      <a class="contact-cell reveal" href="your-resume.pdf" target="_blank" rel="noopener">
+        <span class="contact-cell-label">Resume</span>
+        <span class="contact-cell-value">Download PDF</span>
+        <span class="contact-cell-arrow">↓</span>
+      </a>
+
+    </div>
+
+    <!-- INFO STRIP -->
+    <div class="info-strip">
+      <div class="info-cell reveal">
+        <p class="info-label">Location</p>
+        <p class="info-value">Philadelphia, PA<br />University of Pennsylvania</p>
+      </div>
+      <div class="info-divider"></div>
+      <div class="info-cell reveal">
+        <p class="info-label">Education</p>
+        <p class="info-value">B.S. Mechanical Engineering<br />M.S.E. Integrated Product Design</p>
+      </div>
+      <div class="info-divider"></div>
+      <div class="info-cell reveal">
+        <p class="info-label">Available</p>
+        <p class="info-value">Summer 2026 Internship<br />Full-time May 2027</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <span>© 2025 Conner Tadlock</span>
+  <span>Built with HTML · Hosted on GitHub Pages</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

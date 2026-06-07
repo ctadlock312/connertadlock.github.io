@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conner Tadlock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── HERO WITH VIDEO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 5vw 80px;
+      overflow: hidden;
+    }
+    .hero-video-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    /* 
+      ─────────────────────────────────────────────────
+      TO ADD YOUR VIDEO:
+      1. Place your video file (e.g. background.mp4) in
+         the same folder as this index.html
+      2. Replace the src="" below with your filename
+      ─────────────────────────────────────────────────
+    */
+    .hero-video-wrap video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10,10,10,1) 0%,
+        rgba(10,10,10,0.4) 50%,
+        rgba(10,10,10,0.2) 100%
+      );
+      z-index: 1;
+    }
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(56px, 10vw, 130px);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+    }
+    .hero-name em { font-style: italic; color: var(--accent); }
+
+    .hero-tagline {
+      margin-top: 32px;
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.8;
+    }
+
+    .hero-scroll-hint {
+      margin-top: 52px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: fadeUp 0.8s ease both 0.8s;
+    }
+    .hero-scroll-line {
+      width: 48px; height: 1px;
+      background: var(--border-hover);
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(18px); }
+      to   { opacity:1; transform: none; }
+    }
+    .hero-eyebrow { animation: fadeUp 0.6s ease both 0.1s; }
+    .hero-name    { animation: fadeUp 0.7s ease both 0.25s; }
+    .hero-tagline { animation: fadeUp 0.7s ease both 0.4s; }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr 1px 1fr;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .divider-v { background: var(--border); }
+    .strip-cell {
+      padding: 52px 5vw;
+    }
+    .strip-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .strip-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+    .strip-body {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-section {
+      padding: 100px 5vw;
+    }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 56px;
+    }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 40px 36px;
+      transition: border-color 0.25s;
+    }
+    .edu-card:hover { border-color: var(--border-hover); }
+    .edu-school {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .edu-degree {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+    .edu-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ── NAV LINKS ── */
+    .page-nav {
+      padding: 80px 5vw;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2px;
+      border-top: 1px solid var(--border);
+    }
+    .page-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.2s, border-color 0.2s;
+      gap: 16px;
+    }
+    .page-nav-link:hover { background: var(--surface2); border-color: var(--border-hover); }
+    .page-nav-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .page-nav-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+    }
+    .page-nav-arrow {
+      font-size: 20px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 700px) {
+      .about-strip { grid-template-columns: 1fr; }
+      .divider-v { display: none; }
+      .edu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">C. Tadlock</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="extracurriculars.html">Activities</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-video-wrap">
+      <!-- 
+        Replace src="" with your video filename, e.g. src="background.mp4"
+        Tip: keep the video file under 20MB for fast loading.
+      -->
+      <video autoplay muted loop playsinline src=""></video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="eyebrow hero-eyebrow">Engineering Portfolio</span>
+      <h1 class="hero-name">Conner<br /><em>Tadlock</em></h1>
+      <p class="hero-tagline">
+        Mechanical engineer and product designer building at the intersection
+        of infrastructure, hardware systems, and human-centered design.
+      </p>
+      <div class="hero-scroll-hint">
+        <span class="hero-scroll-line"></span>
+        Scroll to explore
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <div class="about-strip">
+    <div class="strip-cell reveal">
+      <p class="strip-label">Background</p>
+      <h2 class="strip-title">Engineer & Designer</h2>
+      <p class="strip-body">
+        Rising junior at the University of Pennsylvania pursuing a dual degree in
+        Integrated Product Design and Mechanical Engineering — bridging precision
+        systems thinking with human-centered design.
+      </p>
+    </div>
+    <div class="divider-v"></div>
+    <div class="strip-cell reveal">
+      <p class="strip-label">Experience</p>
+      <h2 class="strip-title">Industry-Tested</h2>
+      <p class="strip-body">
+        Interned at AWS, SpaceX, and M.C. Dean across data center infrastructure,
+        launch-site facilities, and life safety engineering — always solving
+        high-stakes, large-scale problems.
+      </p>
+    </div>
+    <div class="divider-v"></div>
+    <div class="strip-cell reveal">
+      <p class="strip-label">Philosophy</p>
+      <h2 class="strip-title">Systems to Products</h2>
+      <p class="strip-body">
+        I believe the best engineering happens when technical rigor meets
+        product intuition — designing systems that are not only correct,
+        but comprehensible and built to last.
+      </p>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <section class="edu-section">
+    <span class="eyebrow reveal">Education</span>
+    <h2 class="display-title reveal">University of <em>Pennsylvania</em></h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-school">B.S. Mechanical Engineering</div>
+        <p class="edu-degree">
+          Mechanical Engineering &amp; Applied Mechanics<br />
+          Expected May 2027 · GPA 3.85
+        </p>
+        <div class="edu-meta">
+          <span class="tag">Thermodynamics</span>
+          <span class="tag">Fluid Mechanics</span>
+          <span class="tag">Dynamics</span>
+          <span class="tag">Manufacturing</span>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-school">M.S.E. Integrated Product Design</div>
+        <p class="edu-degree">
+          Dual-degree program bridging engineering and design<br />
+          Expected May 2027 · GPA 3.85
+        </p>
+        <div class="edu-meta">
+          <span class="tag">Human Factors</span>
+          <span class="tag">Prototyping</span>
+          <span class="tag">Systems Thinking</span>
+          <span class="tag">UX Research</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE NAV -->
+  <nav class="page-nav" aria-label="Site sections">
+    <a class="page-nav-link reveal" href="experience.html">
+      <div>
+        <p class="page-nav-label">01</p>
+        <p class="page-nav-title">Work Experience</p>
+      </div>
+      <span class="page-nav-arrow">→</span>
+    </a>
+    <a class="page-nav-link reveal" href="projects.html">
+      <div>
+        <p class="page-nav-label">02</p>
+        <p class="page-nav-title">Projects</p>
+      </div>
+      <span class="page-nav-arrow">→</span>
+    </a>
+    <a class="page-nav-link reveal" href="gallery.html">
+      <div>
+        <p class="page-nav-label">03</p>
+        <p class="page-nav-title">Design Gallery</p>
+      </div>
+      <span class="page-nav-arrow">→</span>
+    </a>
+    <a class="page-nav-link reveal" href="extracurriculars.html">
+      <div>
+        <p class="page-nav-label">04</p>
+        <p class="page-nav-title">Extracurriculars</p>
+      </div>
+      <span class="page-nav-arrow">→</span>
+    </a>
+    <a class="page-nav-link reveal" href="contact.html">
+      <div>
+        <p class="page-nav-label">05</p>
+        <p class="page-nav-title">Contact</p>
+      </div>
+      <span class="page-nav-arrow">→</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <span>© 2025 Conner Tadlock</span>
+  <span>Mechanical Engineering · UPenn</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

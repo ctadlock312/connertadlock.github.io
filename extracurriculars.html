@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extracurriculars — Conner Tadlock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    /* ── FIXED BACKGROUND SYMBOLS ── */
+    .bg-symbols {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-sym-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bg-sym-layer.active { opacity: 1; }
+
+    .bg-sym-layer span {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(80px, 18vw, 220px);
+      opacity: 0.045;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      text-align: center;
+      line-height: 1;
+      user-select: none;
+    }
+    .bg-sym-layer.asme span   { color: #0066CC; opacity: 0.06; }
+    .bg-sym-layer.eagle span  { color: #C8B060; opacity: 0.06; letter-spacing: 0.02em; }
+    .bg-sym-layer.biz span    { color: #8A9BAA; opacity: 0.05; font-size: clamp(40px, 10vw, 120px); }
+
+    /* ── PAGE CONTENT ── */
+    .page-content { position: relative; z-index: 1; }
+
+    .page-header {
+      padding: 80px 5vw 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── ACTIVITY SECTIONS ── */
+    .act-block {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 5vw;
+      border-bottom: 1px solid var(--border);
+    }
+    .act-inner { max-width: 860px; width: 100%; }
+
+    .act-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+      display: block;
+    }
+    .act-org {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(40px, 8vw, 90px);
+      letter-spacing: -0.025em;
+      line-height: 0.95;
+      margin-bottom: 16px;
+    }
+    .act-org.asme-color  { color: #4A9FE0; }
+    .act-org.eagle-color { color: #C8B060; }
+    .act-org.biz-color   { color: var(--text); }
+
+    .act-role {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 36px;
+    }
+    .act-divider {
+      width: 48px; height: 1px;
+      background: var(--border-hover);
+      margin-bottom: 36px;
+    }
+    .act-desc {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.85;
+      max-width: 640px;
+      opacity: 0.85;
+    }
+    .act-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    /* ── STAT CALLOUT ── */
+    .act-stat {
+      margin-top: 40px;
+      display: inline-block;
+      border: 1px solid var(--border);
+      padding: 20px 28px;
+      background: var(--surface);
+    }
+    .act-stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 48px;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .act-stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .act-block { padding: 80px 5vw; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">C. Tadlock</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="extracurriculars.html" class="active">Activities</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- FIXED BACKGROUND LAYERS -->
+<div class="bg-symbols" aria-hidden="true">
+  <div class="bg-sym-layer asme active" data-activity="asme">
+    <span>ASME</span>
+  </div>
+  <div class="bg-sym-layer eagle" data-activity="eagle">
+    <span>Eagle<br />Scout</span>
+  </div>
+  <div class="bg-sym-layer biz" data-activity="biz">
+    <span>Business<br />Today</span>
+  </div>
+</div>
+
+<main class="page page-content">
+
+  <header class="page-header">
+    <span class="eyebrow">04 / Extracurriculars</span>
+    <h1 class="display-title">Beyond the<br /><em>Classroom</em></h1>
+  </header>
+
+  <!-- ASME -->
+  <section class="act-block" data-activity="asme">
+    <div class="act-inner reveal">
+      <span class="act-number">01 — UPenn ASME</span>
+      <h2 class="act-org asme-color">ASME<br />President</h2>
+      <p class="act-role">American Society of Mechanical Engineers · UPenn Chapter</p>
+      <div class="act-divider"></div>
+      <p class="act-desc">
+        Led the UPenn ASME chapter as President, growing membership from 11 to
+        81 active members. Launched a high school outreach initiative to connect
+        younger students with engineering mentorship and hands-on design
+        experiences. Built partnerships across the engineering school to expand
+        programming and community impact.
+      </p>
+      <div class="act-stat">
+        <div class="act-stat-num">11 → 81</div>
+        <div class="act-stat-label">Members Grown Under Leadership</div>
+      </div>
+      <div class="act-tags" style="margin-top: 24px;">
+        <span class="tag">Leadership</span>
+        <span class="tag">Community Building</span>
+        <span class="tag">Outreach</span>
+        <span class="tag">Engineering</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EAGLE SCOUT -->
+  <section class="act-block" data-activity="eagle">
+    <div class="act-inner reveal">
+      <span class="act-number">02 — Boy Scouts of America</span>
+      <h2 class="act-org eagle-color">Eagle<br />Scout</h2>
+      <p class="act-role">Boy Scouts of America · Highest Rank Achieved</p>
+      <div class="act-divider"></div>
+      <p class="act-desc">
+        Achieved the rank of Eagle Scout — the highest honor in the Boy Scouts of
+        America, earned by fewer than 4% of Scouts. Developed leadership, project
+        management, and community service skills through years of scouting
+        and a capstone Eagle Scout service project benefiting the local community.
+      </p>
+      <div class="act-tags">
+        <span class="tag">Leadership</span>
+        <span class="tag">Project Management</span>
+        <span class="tag">Community Service</span>
+        <span class="tag">Outdoors</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS TODAY -->
+  <section class="act-block" data-activity="biz">
+    <div class="act-inner reveal">
+      <span class="act-number">03 — Business Today</span>
+      <h2 class="act-org biz-color">Business<br />Today IC</h2>
+      <p class="act-role">International Conference · Princeton, NJ</p>
+      <div class="act-divider"></div>
+      <p class="act-desc">
+        Participated in the Business Today International Conference, exploring the
+        intersection of engineering and business leadership. Connected SpaceX and
+        ASME experience to broader goals of product and business leadership —
+        developing fluency at the boundary where technical execution meets
+        strategic decision-making.
+      </p>
+      <div class="act-tags">
+        <span class="tag">Business Fluency</span>
+        <span class="tag">Product Leadership</span>
+        <span class="tag">Networking</span>
+        <span class="tag">Strategy</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2025 Conner Tadlock</span>
+  <span><a href="contact.html" style="color:var(--muted);text-decoration:none;">Next: Contact →</a></span>
+</footer>
+
+<script>
+  /* ── Scroll-triggered background symbol swap ── */
+  const sections = document.querySelectorAll('[data-activity]');
+  const layers   = document.querySelectorAll('.bg-sym-layer');
+
+  function getActive() {
+    let active = sections[0].dataset.activity;
+    const mid = window.innerHeight / 2;
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= mid) active = sec.dataset.activity;
+    });
+    return active;
+  }
+
+  function updateBg() {
+    const active = getActive();
+    layers.forEach(layer => {
+      layer.classList.toggle('active', layer.dataset.activity === active);
+    });
+  }
+
+  window.addEventListener('scroll', updateBg, { passive: true });
+  updateBg();
+
+  /* ── Reveal ── */
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
